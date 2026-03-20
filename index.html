@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rog0x — Developer Tools & Digital Products</title>
+    <meta name="description" content="23 MCP servers, 12 prompt packs, 12 Notion templates. Developer tools that actually work.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #0a0a0a; --surface: #141414; --border: #262626; --text: #fafafa; --muted: #a1a1aa; --accent: #3b82f6; --accent-hover: #60a5fa; --green: #22c55e; --purple: #a855f7; --orange: #f97316; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        header { padding: 20px 0; border-bottom: 1px solid var(--border); }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 0.9rem; }
+        nav a:hover { color: var(--text); }
+
+        .hero { padding: 80px 0 60px; text-align: center; }
+        .hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 16px; background: linear-gradient(135deg, #fff, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.15rem; color: var(--muted); max-width: 600px; margin: 0 auto 24px; }
+        .hero-stats { display: flex; gap: 40px; justify-content: center; margin-top: 32px; }
+        .stat { text-align: center; }
+        .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+        .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+        .section { padding: 60px 0; border-top: 1px solid var(--border); }
+        .section-header { margin-bottom: 32px; }
+        .section-header h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .section-header p { color: var(--muted); }
+        .section-header .badge { display: inline-block; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 3px; margin-bottom: 8px; }
+        .badge-free { background: #22c55e20; color: var(--green); }
+        .badge-paid { background: #3b82f620; color: var(--accent); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; transition: border-color 0.2s; }
+        .card:hover { border-color: var(--accent); }
+        .card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+        .card p { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .price { font-size: 1.2rem; font-weight: 700; }
+        .price-free { color: var(--green); }
+        .card-link { display: inline-block; background: var(--accent); color: #fff; padding: 7px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.8rem; }
+        .card-link:hover { background: var(--accent-hover); }
+
+        .compact-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+        .compact-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+        .compact-item:hover { border-color: var(--accent); }
+        .compact-item h4 { font-size: 0.9rem; margin-bottom: 2px; }
+        .compact-item h4 a { color: var(--text); text-decoration: none; }
+        .compact-item h4 a:hover { color: var(--accent); }
+        .compact-item .desc { font-size: 0.75rem; color: var(--muted); }
+
+        .crypto-section { padding: 50px 0; border-top: 1px solid var(--border); text-align: center; }
+        .crypto-section h2 { font-size: 1.5rem; margin-bottom: 16px; }
+        .crypto-section p { color: var(--muted); max-width: 500px; margin: 0 auto 20px; font-size: 0.9rem; }
+        .qr-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: inline-block; }
+        .qr-box img { display: block; margin: 0 auto 12px; border-radius: 6px; }
+        .qr-box code { font-size: 0.65rem; word-break: break-all; display: block; background: #1e1e2e; padding: 10px; border-radius: 5px; cursor: pointer; }
+
+        footer { padding: 30px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.8rem; }
+        footer a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .hero-stats { flex-direction: column; gap: 16px; } .compact-list { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="/" class="logo">rog<span>0x</span></a>
+            <nav>
+                <a href="#prompts">Prompts</a>
+                <a href="#templates">Templates</a>
+                <a href="#mcp">MCP Servers</a>
+                <a href="#saas">SaaS</a>
+                <a href="https://blog-theta-eight-85.vercel.app" target="_blank">Blog</a>
+                <a href="https://github.com/rog0x" target="_blank">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Developer Tools<br>That Actually Work</h1>
+            <p>Prompt packs, Notion templates, and MCP servers — built by developers, for developers.</p>
+            <div class="hero-stats">
+                <div class="stat"><div class="stat-num">33</div><div class="stat-label">MCP Servers</div></div>
+                <div class="stat"><div class="stat-num">16</div><div class="stat-label">Prompt Packs</div></div>
+                <div class="stat"><div class="stat-num">30</div><div class="stat-label">Notion Templates</div></div>
+                <div class="stat"><div class="stat-num">490+</div><div class="stat-label">Prompts</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMPT PACKS -->
+    <section class="section" id="prompts">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-paid">Paid</span>
+                <h2>Prompt Packs</h2>
+                <p>430+ battle-tested prompts with customizable variables. Copy, paste, customize, get results.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <h3>Claude Code Prompts</h3>
+                    <p>50 prompts for developers. Code generation, security audits, testing, DevOps, debugging, architecture.</p>
+                    <div class="card-footer"><span class="price">$9.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>AI Automation Prompts</h3>
+                    <p>50 prompts for workflow automation. n8n, Make, Zapier, API integration, data processing, monitoring.</p>
+                    <div class="card-footer"><span class="price">$9.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Freelancer Toolkit</h3>
+                    <p>40 prompts for freelance business. Proposals, contracts, pricing, client communication, invoicing.</p>
+                    <div class="card-footer"><span class="price">$9.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>SaaS Builder Prompts</h3>
+                    <p>40 prompts for SaaS founders. Validation, architecture, Stripe, landing pages, growth, fundraising.</p>
+                    <div class="card-footer"><span class="price">$12.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Data Science Prompts</h3>
+                    <p>35 prompts for data scientists. EDA, visualization, ML models, SQL, statistics, A/B testing.</p>
+                    <div class="card-footer"><span class="price">$11.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>DevOps Prompts</h3>
+                    <p>35 prompts for DevOps. CI/CD, Docker, Kubernetes, Terraform, monitoring, incident response.</p>
+                    <div class="card-footer"><span class="price">$11.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Security Prompts</h3>
+                    <p>30 prompts for security. OWASP audits, pentesting, incident response, compliance, secure coding.</p>
+                    <div class="card-footer"><span class="price">$11.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Content Creator Prompts</h3>
+                    <p>35 prompts for creators. Blog posts, social media, email marketing, video scripts, SEO.</p>
+                    <div class="card-footer"><span class="price">$9.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Junior Developer Prompts</h3>
+                    <p>30 prompts for learning. Concept explanation, debugging, portfolio, interview prep, career.</p>
+                    <div class="card-footer"><span class="price">$7.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>UI/UX Design Prompts</h3>
+                    <p>30 prompts for designers. Components, design systems, accessibility, responsive layouts.</p>
+                    <div class="card-footer"><span class="price">$9.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Startup Operations Prompts</h3>
+                    <p>30 prompts for founders: hiring, legal (ToS, privacy, NDA), finance (runway, burn), customer success, growth marketing.</p>
+                    <div class="card-footer"><span class="price">$11.99</span><a href="checkout.html" class="card-link">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>API Development Prompts</h3>
+                    <p>30 prompts for backend devs: REST design, JWT auth, database/ORM, API testing, caching, scaling, webhooks.</p>
+                    <div class="card-footer"><span class="price">$9.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Technical Writing Prompts</h3>
+                    <p>30 prompts for docs: API references, user guides, READMEs, architecture records, runbooks, documentation strategy.</p>
+                    <div class="card-footer"><span class="price">$9.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Product Management Prompts</h3>
+                    <p>30 prompts for PMs. PRDs, RICE prioritization, user research, metrics, go-to-market.</p>
+                    <div class="card-footer"><span class="price">$11.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>System Design Interview Prompts</h3>
+                    <p>30 prompts for system design interviews. Distributed systems, scalability, databases, caching, architecture.</p>
+                    <div class="card-footer"><span class="price">$4.99</span><a href="checkout.html" class="card-link">Buy</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTION TEMPLATES -->
+    <section class="section" id="templates">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-paid">Paid</span>
+                <h2>Notion Templates</h2>
+                <p>Ready-to-use Notion workspaces with connected databases, multiple views, and formulas.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <h3>Startup Founder OS</h3>
+                    <p>12 pages: OKRs, roadmap, CRM, investor pipeline, metrics, hiring, sprints.</p>
+                    <div class="card-footer"><span class="price">$24.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Freelancer Business OS</h3>
+                    <p>12 pages: CRM, project pipeline, invoicing, time tracking, proposals, contracts.</p>
+                    <div class="card-footer"><span class="price">$19.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Project Manager Pro</h3>
+                    <p>10 pages: sprint board, team directory, risk register, releases, retrospectives.</p>
+                    <div class="card-footer"><span class="price">$16.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Content Creator OS</h3>
+                    <p>10 pages: content calendar, ideas vault, blog manager, social planner, analytics.</p>
+                    <div class="card-footer"><span class="price">$14.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Developer Productivity Hub</h3>
+                    <p>10 pages: project tracker, bug tracker, code snippets, learning log, reviews.</p>
+                    <div class="card-footer"><span class="price">$12.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Wedding Planner</h3>
+                    <p>8 pages: budget, guest list, vendors, timeline, seating chart, inspiration.</p>
+                    <div class="card-footer"><span class="price">$12.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Interview Prep System</h3>
+                    <p>8 pages: company tracker, question bank, study plan, mock interviews, offers.</p>
+                    <div class="card-footer"><span class="price">$11.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Personal Finance</h3>
+                    <p>8 pages: income, expenses, budgets, subscriptions, savings, investments.</p>
+                    <div class="card-footer"><span class="price">$9.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Health & Fitness</h3>
+                    <p>8 pages: workouts, nutrition, habits, sleep, body metrics, wellness goals.</p>
+                    <div class="card-footer"><span class="price">$9.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Student Planner</h3>
+                    <p>10 pages: courses, assignments, exams, study planner, GPA calculator.</p>
+                    <div class="card-footer"><span class="price">$8.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Job Search Tracker</h3>
+                    <p>6 pages: applications, company research, contacts, follow-ups, offers.</p>
+                    <div class="card-footer"><span class="price">$7.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Travel Planner</h3>
+                    <p>7 pages: itineraries, trip budgets, booking manager, packing lists by trip type, travel journal with photos and ratings.</p>
+                    <div class="card-footer"><span class="price">$8.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Recipe Book</h3>
+                    <p>6 pages: recipe database, weekly meal planner, auto grocery list, cooking journal, collections.</p>
+                    <div class="card-footer"><span class="price">$7.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Small Business Hub</h3>
+                    <p>8 pages: client CRM, projects, invoicing, revenue tracking, marketing pipeline, team directory, task board.</p>
+                    <div class="card-footer"><span class="price">$19.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Social Media Planner</h3>
+                    <p>7 pages: content calendar, post database, hashtag library, analytics tracker, campaign planner.</p>
+                    <div class="card-footer"><span class="price">$11.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Pet Care Tracker</h3>
+                    <p>6 pages: pet profiles, health records, vaccinations, feeding schedules, expense tracker, milestones.</p>
+                    <div class="card-footer"><span class="price">$6.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Reading Tracker</h3>
+                    <p>5 pages: book library, reading log, highlights/notes, wishlist, annual goal.</p>
+                    <div class="card-footer"><span class="price">$5.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Subscription Manager</h3>
+                    <p>3 pages: track all subscriptions, total cost, billing calendar, cancel links. Save $20-50/month.</p>
+                    <div class="card-footer"><span class="price">$3.99</span><a href="checkout.html" class="card-link">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Gratitude Journal</h3>
+                    <p>4 pages: daily gratitude entries, mood tracking, 100+ journal prompts, weekly reflections.</p>
+                    <div class="card-footer"><span class="price">$4.99</span><a href="checkout.html" class="card-link">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Car Maintenance</h3>
+                    <p>5 pages: vehicles, maintenance log, fuel log with MPG, expenses, insurance documents.</p>
+                    <div class="card-footer"><span class="price">$5.99</span><a href="checkout.html" class="card-link">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Meeting Notes System</h3>
+                    <p>4 pages: meeting notes with templates, linked action items, decision log. Standup, 1:1, retro templates.</p>
+                    <div class="card-footer"><span class="price">$7.99</span><a href="checkout.html" class="card-link">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Language Learning Tracker</h3>
+                    <p>6 pages: vocabulary with spaced repetition, grammar notes, study log, resources, progress by CEFR level.</p>
+                    <div class="card-footer"><span class="price">$7.99</span><a href="checkout.html" class="card-link">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Event Planner</h3>
+                    <p>6 pages: RSVP tracking, vendors, schedule, budget, checklists. For parties, conferences, workshops.</p>
+                    <div class="card-footer"><span class="price">$8.99</span><a href="checkout.html" class="card-link">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Daily Habit Journal</h3>
+                    <p>6 pages: habit tracker, streaks, mood, weekly reviews, guided journaling.</p>
+                    <div class="card-footer"><span class="price">$6.99</span><a href="checkout.html" class="card-link" href="checkout.html">Buy</a></div>
+                </div>
+                <div class="card">
+                    <h3>Monthly Budget Planner</h3>
+                    <p>4 pages: dashboard, transactions, categories, savings goals. 50/30/20 rule auto-calculator.</p>
+                    <div class="card-footer"><span class="price">$4.99</span><a href="checkout.html" class="card-link">Buy</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MCP SERVERS -->
+    <section class="section" id="mcp">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-free">Free &amp; Open Source</span>
+                <h2>MCP Servers</h2>
+                <p>30 servers with 150+ tools for Claude Code and Claude Desktop. All on npm — install with one command. All TypeScript, MIT licensed, zero API keys.</p>
+            </div>
+            <div class="compact-list">
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-web-tools">Web Tools</a></h4><div class="desc">Extract, search, monitor, HTML→MD</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-seo-tools">SEO Tools</a></h4><div class="desc">Meta, headings, links, keywords, speed</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-github-tools">GitHub Tools</a></h4><div class="desc">Repos, PRs, issues, releases, contributors</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-json-tools">JSON Tools</a></h4><div class="desc">Validate, diff, transform, CSV/YAML</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-markdown-tools">Markdown Tools</a></h4><div class="desc">TOC, lint, format, stats, tables</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-regex-tools">Regex Tools</a></h4><div class="desc">Test, replace, extract, explain</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-api-tools">API Tools</a></h4><div class="desc">HTTP requests, JWT, headers, health</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-file-tools">File Tools</a></h4><div class="desc">Dir tree, stats, duplicates, LOC</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-docker-tools">Docker Tools</a></h4><div class="desc">Containers, images, Dockerfile, compose</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-git-tools">Git Tools</a></h4><div class="desc">Log, diff, blame, stats, branches</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-env-tools">Env Tools</a></h4><div class="desc">.env parser, ports, system info, deps</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-npm-tools">NPM Tools</a></h4><div class="desc">Search, info, audit, bundle size</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-database-tools">Database Tools</a></h4><div class="desc">SQL format, explain, schema, migrations</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-testing-tools">Testing Tools</a></h4><div class="desc">Test gen, mock data, coverage, assertions</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-color-tools">Color Tools</a></h4><div class="desc">Convert, palette, contrast, gradients</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-crypto-tools">Crypto Tools</a></h4><div class="desc">Hash, encode/decode, UUID, passwords</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-time-tools">Time Tools</a></h4><div class="desc">Timezone, dates, cron, timestamps</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-math-tools">Math Tools</a></h4><div class="desc">Calculator, units, statistics, formatting</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-string-tools">String Tools</a></h4><div class="desc">Analyzer, transformer, diff, templates</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-network-tools">Network Tools</a></h4><div class="desc">DNS, IP info, SSL, WHOIS, ping</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-image-tools">Image Tools</a></h4><div class="desc">Metadata, favicon, OG image, responsive</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-config-tools">Config Tools</a></h4><div class="desc">JSON, YAML, TOML, INI, diff</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-lint-tools">Lint Tools</a></h4><div class="desc">Style, naming, complexity, dead code</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-perf-tools">Perf Tools</a></h4><div class="desc">Benchmark, memory, Big O, load test</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-log-tools">Log Tools</a></h4><div class="desc">Parse, filter, analyze, format logs</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-docs-tools">Docs Tools</a></h4><div class="desc">JSDoc, README, changelog, API docs</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-schema-tools">Schema Tools</a></h4><div class="desc">JSON Schema, TypeScript, mock, diff</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-i18n-tools">i18n Tools</a></h4><div class="desc">Locale detect, translations, plurals</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-a11y-tools">a11y Tools</a></h4><div class="desc">Alt text, headings, contrast, ARIA</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-cache-tools">Cache Tools</a></h4><div class="desc">Headers, CDN, LRU simulation</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-dep-tools">Dep Tools</a></h4><div class="desc">Licenses, outdated, tree, security</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-webhook-tools">Webhook Tools</a></h4><div class="desc">Send, validate, payloads, debug</div></div></div>
+                <div class="compact-item"><div><h4><a href="https://github.com/rog0x/mcp-task-tools">Task Tools</a></h4><div class="desc">Todo, priority, estimation, burndown</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAAS -->
+    <section class="section" id="saas">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-free">Free + Pro</span>
+                <h2>SaaS Products</h2>
+                <p>Web applications with free and paid tiers.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <h3>URL Shortener</h3>
+                    <p>Free URL shortener with click analytics. Shorten links, track clicks, view stats. 50 links free, unlimited on Pro ($5/mo).</p>
+                    <div class="card-footer">
+                        <span class="price price-free">Free</span>
+                        <a href="https://url-shortener-beryl-six.vercel.app" class="card-link" target="_blank">Try It</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Status Page</h3>
+                    <p>Free status page for your website. Monitor uptime, response time, incidents. 3 monitors free, unlimited on Pro ($9/mo).</p>
+                    <div class="card-footer">
+                        <span class="price price-free">Free</span>
+                        <a href="https://status-page-peach.vercel.app" class="card-link" target="_blank">Try It</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRYPTO PAY -->
+    <section class="crypto-section" id="pay">
+        <div class="container">
+            <h2>Pay with Crypto</h2>
+            <p>Send USDT (TRC-20) and message our <a href="https://t.me/rog0x_store_bot" style="color:var(--accent)">Telegram bot</a> with your TX hash for instant automated delivery. Or email <strong>rog0x@proton.me</strong>.</p>
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=TVgZtFmJ1uMUQweGPuS4tCWawSoJKcJYcs" alt="USDT TRC-20 QR" width="180" height="180">
+                <div style="font-size:0.7rem;color:var(--muted);margin-bottom:6px;">USDT TRC-20</div>
+                <code onclick="navigator.clipboard.writeText('TVgZtFmJ1uMUQweGPuS4tCWawSoJKcJYcs');" title="Click to copy">TVgZtFmJ1uMUQweGPuS4tCWawSoJKcJYcs</code>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 rog0x &middot; <a href="https://github.com/rog0x">GitHub</a> &middot; <a href="https://blog-theta-eight-85.vercel.app">Blog</a> &middot; <a href="https://dev.to/rog0x">Dev.to</a></p>
+        </div>
+    </footer>
+</body>
+</html>

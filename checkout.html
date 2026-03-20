@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — rog0x Store</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #0a0a0a; --surface: #141414; --border: #262626; --text: #fafafa; --muted: #a1a1aa; --accent: #3b82f6; --green: #22c55e; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+        .container { max-width: 600px; margin: 0 auto; padding: 40px 24px; flex: 1; }
+        h1 { font-size: 1.8rem; margin-bottom: 8px; }
+        .subtitle { color: var(--muted); margin-bottom: 32px; }
+        .step { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 16px; }
+        .step-num { display: inline-block; background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-weight: 700; font-size: 0.85rem; margin-right: 10px; }
+        .step h3 { display: inline; font-size: 1.1rem; }
+        .step p { color: var(--muted); margin-top: 8px; font-size: 0.9rem; }
+        .qr-section { text-align: center; margin: 16px 0; }
+        .qr-section img { border-radius: 8px; }
+        .address { background: #1e1e2e; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 0.75rem; word-break: break-all; cursor: pointer; text-align: center; margin: 12px 0; }
+        .address:hover { border: 1px solid var(--accent); }
+        .network { color: var(--muted); font-size: 0.75rem; text-align: center; }
+        .or { text-align: center; color: var(--muted); margin: 16px 0; font-size: 0.85rem; }
+        .tg-btn { display: inline-block; background: #0088cc; color: #fff; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .form-group { margin-top: 12px; }
+        .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; background: #1e1e2e; border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent); outline: none; }
+        .submit-btn { display: block; width: 100%; background: var(--green); color: #000; padding: 12px; border: none; border-radius: 6px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 16px; }
+        .submit-btn:hover { opacity: 0.9; }
+        .note { color: var(--muted); font-size: 0.75rem; text-align: center; margin-top: 12px; }
+        footer { padding: 20px 0; text-align: center; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+        footer a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Checkout</h1>
+        <p class="subtitle">Choose your payment method and get instant access.</p>
+
+        <div class="step">
+            <span class="step-num">1</span><h3>Choose Payment Method</h3>
+
+            <div style="text-align:center; margin-top:16px;">
+                <a href="https://t.me/rog0x_store_bot" class="tg-btn">Pay with Telegram Stars</a>
+            </div>
+
+            <div class="or">— or pay with crypto —</div>
+
+            <div class="qr-section">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=TVgZtFmJ1uMUQweGPuS4tCWawSoJKcJYcs" alt="USDT QR" width="160" height="160">
+            </div>
+            <div class="network">USDT TRC-20 Network</div>
+            <div class="address" onclick="navigator.clipboard.writeText('TVgZtFmJ1uMUQweGPuS4tCWawSoJKcJYcs'); this.style.borderColor='var(--green)'; setTimeout(()=>this.style.borderColor='',1500);" title="Click to copy">TVgZtFmJ1uMUQweGPuS4tCWawSoJKcJYcs</div>
+            <p style="text-align:center; font-size:0.75rem; color:var(--muted);">Click address to copy</p>
+        </div>
+
+        <div class="step">
+            <span class="step-num">2</span><h3>Confirm Payment</h3>
+            <p>After sending USDT, fill in your details below. We'll verify and send your product within minutes.</p>
+
+            <form action="mailto:rog0x@proton.me" method="POST" enctype="text/plain">
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Product</label>
+                    <select name="product" required>
+                        <optgroup label="Prompt Packs ($7.99-$12.99)">
+                            <option value="claude-code $9.99">Claude Code Prompts — $9.99</option>
+                            <option value="automation $9.99">AI Automation Prompts — $9.99</option>
+                            <option value="freelancer $9.99">Freelancer Toolkit — $9.99</option>
+                            <option value="junior $7.99">Junior Developer Prompts — $7.99</option>
+                            <option value="content $9.99">Content Creator Prompts — $9.99</option>
+                            <option value="saas $12.99">SaaS Builder Prompts — $12.99</option>
+                            <option value="data-science $11.99">Data Science Prompts — $11.99</option>
+                            <option value="devops $11.99">DevOps Prompts — $11.99</option>
+                            <option value="security $11.99">Security Prompts — $11.99</option>
+                            <option value="ui-design $9.99">UI/UX Design Prompts — $9.99</option>
+                            <option value="product-mgmt $11.99">Product Management Prompts — $11.99</option>
+                            <option value="tech-writing $9.99">Technical Writing Prompts — $9.99</option>
+                            <option value="api-dev $9.99">API Development Prompts — $9.99</option>
+                        </optgroup>
+                        <optgroup label="Notion Templates ($5.99-$24.99)">
+                            <option value="notion-startup $24.99">Startup Founder OS — $24.99</option>
+                            <option value="notion-freelancer $19.99">Freelancer Business OS — $19.99</option>
+                            <option value="notion-business $19.99">Small Business Hub — $19.99</option>
+                            <option value="notion-pm $16.99">Project Manager Pro — $16.99</option>
+                            <option value="notion-content $14.99">Content Creator OS — $14.99</option>
+                            <option value="notion-renovation $14.99">Home Renovation — $14.99</option>
+                            <option value="notion-dev $12.99">Developer Hub — $12.99</option>
+                            <option value="notion-wedding $12.99">Wedding Planner — $12.99</option>
+                            <option value="notion-social $11.99">Social Media Planner — $11.99</option>
+                            <option value="notion-interview $11.99">Interview Prep — $11.99</option>
+                            <option value="notion-finance $9.99">Personal Finance — $9.99</option>
+                            <option value="notion-fitness $9.99">Health & Fitness — $9.99</option>
+                            <option value="notion-student $8.99">Student Planner — $8.99</option>
+                            <option value="notion-crm $8.99">CRM Lite — $8.99</option>
+                            <option value="notion-travel $8.99">Travel Planner — $8.99</option>
+                            <option value="notion-sideproject $8.99">Side Project Tracker — $8.99</option>
+                            <option value="notion-job $7.99">Job Search Tracker — $7.99</option>
+                            <option value="notion-recipe $7.99">Recipe Book — $7.99</option>
+                            <option value="notion-goal $6.99">Goal Planner — $6.99</option>
+                            <option value="notion-habit $6.99">Habit Journal — $6.99</option>
+                            <option value="notion-pet $6.99">Pet Care — $6.99</option>
+                            <option value="notion-reading $5.99">Reading Tracker — $5.99</option>
+                            <option value="notion-subscription $3.99">Subscription Manager — $3.99</option>
+                            <option value="notion-gratitude $4.99">Gratitude Journal — $4.99</option>
+                            <option value="notion-car $5.99">Car Maintenance — $5.99</option>
+                            <option value="notion-meeting $7.99">Meeting Notes System — $7.99</option>
+                            <option value="notion-language $7.99">Language Learning — $7.99</option>
+                            <option value="notion-event $8.99">Event Planner — $8.99</option>
+                            <option value="notion-budget $4.99">Monthly Budget Planner — $4.99</option>
+                        </optgroup>
+                        <optgroup label="Prompt Packs">
+                            <option value="prompt-system-design $4.99">System Design Interview Prompts — $4.99</option>
+                            <option value="prompt-mobile $4.99">Mobile Development Prompts — $4.99</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>TX Hash (Transaction ID)</label>
+                    <input type="text" name="tx_hash" placeholder="Paste your transaction hash here" required>
+                </div>
+                <button type="submit" class="submit-btn">Confirm Payment</button>
+            </form>
+            <p class="note">We verify payments manually and send products within 1 hour (usually minutes). For instant delivery, use Telegram Stars.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 rog0x &middot; <a href="/">Back to Store</a> &middot; <a href="https://t.me/rog0x_store_bot">Telegram</a></p>
+    </footer>
+</body>
+</html>

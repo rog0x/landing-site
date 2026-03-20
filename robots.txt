@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://landing-site-virid-ten.vercel.app/sitemap.xml
